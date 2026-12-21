@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const APP_URL = "https://app.floorlabx.com";
-const LOGO_URL = "https://app.floorlabx.com/full.png";
+const LOGO_URL = "https://app.floorlabx.com/full.png?v=3092bb1e";
 
 const features = [
   {
@@ -405,9 +405,7 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <strong>
-            FloorLab<span>X</span>
-          </strong>
+          <img src={LOGO_URL} alt="FloorLabX" width={156} style={{ maxWidth: "100%", height: "auto", borderRadius: 6 }} />
 
           <p>
             Utviklet for innebandy · © {new Date().getFullYear()} FloorLabX
