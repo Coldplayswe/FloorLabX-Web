@@ -56,7 +56,7 @@ export default function HomePage() {
                 maxWidth: "100%",
                 height: "auto",
                 objectFit: "contain",
-                borderRadius: 6,
+                mixBlendMode: "lighten",
               }}
             />
           </a>
@@ -405,7 +405,7 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <img src={LOGO_URL} alt="FloorLabX" width={156} style={{ maxWidth: "100%", height: "auto", borderRadius: 6 }} />
+          <img src={LOGO_URL} alt="FloorLabX" width={156} style={{ maxWidth: "100%", height: "auto", mixBlendMode: "lighten" }} />
 
           <p>
             Utviklet for innebandy · © {new Date().getFullYear()} FloorLabX
