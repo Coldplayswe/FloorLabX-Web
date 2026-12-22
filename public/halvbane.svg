@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <title>Halv innebandybane med pasning, løp og avslutning</title>
+  <defs>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#60bdeb"/><stop offset="1" stop-color="#3698d0"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path fill="#082945" d="M0 0 6 3 0 6 1.5 3Z"/>
+    </marker>
+    <path id="spot" d="M-8 0H8M0-8V8" stroke="#fff" stroke-width="3"/>
+  </defs>
+  <g stroke="white" stroke-width="3" fill="none">
+    <path d="M20 620V80A60 60 0 0 1 80 20H560A60 60 0 0 1 620 80V620Z" fill="url(#floor)"/>
+    <path d="M230 620a90 90 0 0 1 180 0"/>
+    <path d="M245 105H395V225H245Z" fill="#10548c"/>
+    <path d="M282.5 125H357.5V155H282.5Z"/>
+    <path d="M296 125V105H344V125" stroke="#ff5a54" stroke-width="5"/>
+    <path d="M296 125H344" stroke-width="4"/>
+  </g>
+  <use href="#spot" x="65" y="125"/><use href="#spot" x="575" y="125"/>
+  <use href="#spot" x="65" y="575"/><use href="#spot" x="575" y="575"/>
+  <g fill="none" stroke="#082945" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M174 448 417 302" stroke-dasharray="13 10"/>
+    <path d="M502 455Q543 360 465 301"/>
+    <path d="M431 262 349 162"/>
+  </g>
+  <g stroke="white" stroke-width="4" fill="#cf3446">
+    <circle cx="146" cy="465" r="25"/><circle cx="493" cy="489" r="25"/>
+    <circle cx="320" cy="185" r="23" fill="#0a2841"/>
+    <circle cx="151" cy="429" r="11" fill="#ffdb38" stroke="#082945"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="white">
+    <text x="146" y="474">1</text><text x="493" y="498">2</text><text x="320" y="194">M</text>
+  </g>
+</svg>
