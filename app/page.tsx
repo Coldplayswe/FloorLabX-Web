@@ -1,3 +1,4 @@
+import SectionNav from "./SectionNav";
 import Film from "./Film";
 
 import {
@@ -60,14 +61,7 @@ export default function HomePage() {
             />
           </a>
 
-          <nav className="desktop-nav" aria-label="Hovedmeny">
-            <a href="#hjem">Forside</a>
-            <a href="#trening">Trening</a>
-            <a href="#kamp">Kamp</a>
-            <a href="#trenere">For trenere</a>
-            <a href="#klubber">For klubber</a>
-            <a href="#om">Om oppstarten</a>
-          </nav>
+          <SectionNav />
 
           <div className="header-actions">
             <a className="button button-outline login-button" href={APP_URL}>
@@ -226,7 +220,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="content-section section-dark">
+      <section id="verktoy" className="content-section section-dark">
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">PLATTFORMEN</p>
@@ -291,7 +285,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer id="kontakt" className="site-footer">
         <div className="container footer-inner">
           <img
             src={LOGO_URL}
