@@ -14,7 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 
-const APP_URL = "https://app.floorlabx.com";
+const APP_URL = "/login";
 const LOGO_URL = "/full.png";
 const interest = "https://docs.google.com/forms/d/e/1FAIpQLSctSuJdVNrjKSZZ4ZjDXYh663REL9lewh_xi-WnJSVd4xdPAQ/viewform";
 
@@ -44,6 +44,7 @@ const features = [
 export default function HomePage() {
   return (
     <main>
+      <script dangerouslySetInnerHTML={{__html:`(function(){var f=new URLSearchParams(location.hash.slice(1));if(f.has("club-invitation")||f.has("access_token")||f.has("error_code")||new URLSearchParams(location.search).has("code"))location.replace("/login"+location.search+location.hash)})();`}} />
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#hjem" aria-label="FloorLabX forside">
