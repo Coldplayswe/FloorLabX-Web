@@ -298,7 +298,6 @@ export default function HomePage() {
 
           <a href="mailto:info@floorlabx.com">info@floorlabx.com</a>
           <a href="mailto:support@floorlabx.com">support@floorlabx.com</a>
-          <a href="/blogg">Blogg</a>
           <a href={APP_URL}>Logg inn</a>
         </div>
       </footer>
