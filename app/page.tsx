@@ -15,7 +15,10 @@ import {
 } from "lucide-react";
 
 const APP_URL = "https://app.floorlabx.com";
-const LOGO_URL = "https://app.floorlabx.com/full.png?v=3092bb1e";
+const LOGO_URL = "/full.png";
+const form = process.env.NEXT_PUBLIC_INTEREST_FORM_URL?.trim();
+const useForm = form && /^https:\/\/docs\.google\.com\/forms\/d\/(?:e\/)?[\w-]+\/viewform(?:\?.*)?$/.test(form);
+const interest = useForm ? form : "mailto:info@floorlabx.com?subject=Interesse%20for%20FloorLabX";
 
 const features = [
   {
@@ -68,15 +71,15 @@ export default function HomePage() {
             <a href="#trenere">For trenere</a>
             <a href="#klubber">For klubber</a>
             <a href="#funksjoner">Funksjoner</a>
-            <a href="#om">Om FloorLabX</a>
+            <a href="#om">Oppstart</a>
           </nav>
 
           <div className="header-actions">
             <a className="button button-outline login-button" href={APP_URL}>
               Logg inn
             </a>
-            <a className="button button-primary" href="#funksjoner">
-              Utforsk
+            <a className="button button-primary" href="#om">
+              Meld interesse
             </a>
           </div>
         </div>
@@ -165,6 +168,9 @@ export default function HomePage() {
             </p>
 
             <div className="hero-actions">
+              <a className="button button-primary button-large mobile-interest" href="#om">
+                Meld interesse <ArrowRight size={19} />
+              </a>
               <a
                 className="button button-primary button-large"
                 href="#funksjoner"
@@ -174,9 +180,9 @@ export default function HomePage() {
 
               <a
                 className="button button-outline button-large"
-                href="#trenere"
+                href="#film"
               >
-                <PlayCircle size={20} /> Se mulighetene
+                <PlayCircle size={20} /> Se filmen · 45 sek
               </a>
             </div>
           </div>
@@ -238,6 +244,22 @@ export default function HomePage() {
           <div>
             <Zap /> Bygget for innebandy
           </div>
+        </div>
+      </section>
+
+      <section id="film" className="content-section section-dark">
+        <div className="container two-column">
+          <div>
+            <p className="eyebrow">FLOORLABX PÅ 45 SEKUNDER</p>
+            <h2>Skap. Tren. Utvikle.</h2>
+            <p className="section-lead">Fra den første øvelsen på taktikktavla til rekkene på kampdag. Se hvordan du kan planlegge uka for laget ditt.</p>
+          </div>
+          <video controls playsInline preload="metadata" width="1280" height="720"
+            aria-label="Presentasjon av FloorLabX med musikk, uten tale"
+            style={{ width: "100%", height: "auto", borderRadius: 16 }}>
+            <source src="/floorlabx.mp4" type="video/mp4" />
+            <a href="/floorlabx.mp4">Åpne filmen</a>
+          </video>
         </div>
       </section>
 
@@ -386,31 +408,30 @@ export default function HomePage() {
 
       <section id="om" className="content-section about-section">
         <div className="container section-heading">
-          <p className="eyebrow">OM FLOORLABX</p>
-
-          <h2>Utviklet med innebandyen i sentrum.</h2>
-
+          <p className="eyebrow">FOR TRENERE</p>
+          <h2>Vil du prøve FloorLabX med laget ditt?</h2>
           <p>
-            FloorLabX utvikles for å gi trenere bedre verktøy og klubber
-            en felles plattform for planlegging, samarbeid og utvikling.
-            Plattformen er under utvikling og forberedes for lukket
-            betatesting.
+            Vi inviterer noen få trenere om gangen. I seks måneder bruker du
+            FloorLabX med laget ditt, melder fra om feil og svarer på korte
+            evalueringer. Vi justerer funksjonene underveis ut fra det dere
+            forteller oss.
           </p>
-
-          <a className="button button-primary button-large" href={APP_URL}>
-            Gå til trenerplattformen <ArrowRight size={18} />
+          <a className="button button-primary button-large" href={interest}>
+            {useForm ? "Meld interesse" : "Meld interesse på e-post"} <ArrowRight size={18} />
           </a>
         </div>
       </section>
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <img src={LOGO_URL} alt="FloorLabX" width={156} style={{ maxWidth: "100%", height: "auto", mixBlendMode: "lighten" }} />
+          <img src={LOGO_URL} alt="FloorLabX" width={156} style={{ maxWidth: "100%", height: "auto", mixBlendMode: "screen" }} />
 
           <p>
             Utviklet for innebandy · © {new Date().getFullYear()} FloorLabX
           </p>
 
+          <a href="mailto:info@floorlabx.com">info@floorlabx.com</a>
+          <a href="mailto:support@floorlabx.com">support@floorlabx.com</a>
           <a href={APP_URL}>Logg inn</a>
         </div>
       </footer>

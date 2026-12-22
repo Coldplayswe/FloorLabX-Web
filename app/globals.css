@@ -750,3 +750,25 @@ a {
     transition: none;
   }
 }
+
+.footer-inner { flex-wrap: wrap; }
+#film, #om, #funksjoner, #trenere, #klubber { scroll-margin-top: 100px; }
+#film .two-column { grid-template-columns: 2fr 3fr; gap: 42px; }
+@media (max-width: 1100px) {
+  .desktop-nav { display: none; }
+  .header-actions .login-button { display: inline-flex; }
+  .header-actions { gap: 10px; }
+}
+@media (max-width: 760px) {
+  #film .two-column { grid-template-columns: 1fr; gap: 24px; }
+  .header-actions .button-primary { display: none; }
+  .brand { max-width: 55%; }
+  .hero-actions { flex-wrap: wrap; }
+}
+
+.brand { mix-blend-mode: lighten; }
+.hero-actions .mobile-interest { display: none; }
+@media (max-width: 760px) {
+  .hero-actions .mobile-interest { display: inline-flex; }
+  .hero-actions a[href="#funksjoner"] { display: none; }
+}
