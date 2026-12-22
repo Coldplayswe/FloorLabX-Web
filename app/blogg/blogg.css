@@ -1,0 +1,18 @@
+.journal {width:min(1040px,92%);margin:auto;padding-bottom:2rem}
+.journal nav,.journal .reports {display:flex;gap:20px;justify-content:space-between;align-items:center}
+.journal nav {padding:22px 0;border-bottom:1px solid #284157}
+.journal img {display:block;max-width:42vw}
+.journal h1 {font-size:clamp(34px,6vw,74px);letter-spacing:-.045em;margin:6vh 0 4vh}
+.journal h2 {font-size:clamp(26px,4vw,42px);letter-spacing:-.035em;margin:1.3em 0 .65em}
+.journal article {background:#10263a;padding:clamp(20px,4vw,42px);border-radius:22px;border:1px solid #27455e}
+.journal .lead {background:linear-gradient(115deg,#10344d,#0b2336)}
+.journal .lead h2 {margin-top:.5em}
+.journal p {color:#d4e3ef;font-size:18px;line-height:1.6;max-width:67ch}
+.journal small,.journal span,.journal a,.journal summary {color:var(--cyan-bright);font-weight:bold}
+.journal summary,.journal a {cursor:pointer;padding:10px 0;line-height:1.45}
+.journal summary:hover,.journal a:hover {text-decoration:underline}
+.journal h3 {font-size:24px;line-height:1.2;margin:18px 0 0}
+.journal .reports {align-items:stretch;margin-bottom:30px}
+.reports article {flex:1;display:flex;flex-direction:column}
+.reports a {margin-top:auto}
+@media(max-width:760px){.journal .reports{flex-direction:column}}

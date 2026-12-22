@@ -53,6 +53,7 @@ export default function SectionNav() {
           {title}
         </a>
       ))}
+      <a href="/blogg">Blogg</a>
     </nav>
   );
 }
