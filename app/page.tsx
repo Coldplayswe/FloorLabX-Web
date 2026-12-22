@@ -6,7 +6,6 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardList,
-  Layers3,
   ShieldCheck,
   Swords,
   Target,
@@ -177,8 +176,8 @@ export default function HomePage() {
 
           <div className="screen">
             <img
-              alt="Taktikktavla i FloorLabX, fra presentasjonsfilmen"
-              src="/taktikktavle.jpg"
+              alt="Halvbane fra kortside til midtlinje. Spiller 1 passer til spiller 2 som løper inn og avslutter."
+              src="/halvbane.svg"
             />
           </div>
         </div>
@@ -188,13 +187,14 @@ export default function HomePage() {
         <div className="container two-column">
           <div className="club-visual">
             <div className="club-center">
-              <Layers3 size={44} /> FLOORLABX
+              <img src={LOGO_URL} alt="FloorLabX" />
             </div>
 
             <div className="club-tags">
               <span>Senior</span>
               <span>Ungdom</span>
               <span>Bredde</span>
+              <span>Utvikling</span>
             </div>
           </div>
 
