@@ -2,9 +2,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./film.css";
 
 export const metadata: Metadata = {
-  title: "FloorLabX – Én plattform. Hele innebandyhverdagen.",
+  title: "FloorLabX – Mer tid til laget. Mindre tid på planlegging.",
   description:
     "FloorLabX samler treningsplanlegging, øvelsesbank, kampadministrasjon og klubbens ressurser i én plattform for innebandytrenere og klubber.",
   applicationName: "FloorLabX",
