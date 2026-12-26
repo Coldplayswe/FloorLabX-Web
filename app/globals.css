@@ -823,3 +823,25 @@ html { scroll-padding-top: 88px; }
 @media (max-width: 365px) {
   .site-header .header-actions .button-primary { display: none; }
 }
+
+.safety { background: linear-gradient(110deg,#e5f8fc,#c9f3fb); color:var(--bg) }
+.safety-row,.policy-links { display:flex; align-items:center; gap:28px; flex-wrap:wrap }
+.safety-row { padding-block:44px }
+.safety-row div { flex:1 1 400px; border-left:1px solid #819aab; padding-left:28px }
+.safety h2 { font-size:clamp(26px,3vw,38px); margin:0 0 8px }
+.safety p { margin:0; line-height:1.55 }
+.safety .button { background:var(--bg); color:white }
+.safety .button:hover { background:#143450 }
+.policy-links { margin-top:32px; padding-top:26px; border-top:1px solid #365063; justify-content:space-around; font-size:15px }
+.policy-links a:not(:last-child) { color:white }
+.policy-links a:hover,.rules a:hover { text-decoration:underline }
+.rules { max-width:760px; padding-block:48px 80px; line-height:1.65; font-size:18px }
+.rules a { color:var(--cyan) }
+.rules h1 { font-size:clamp(30px,5vw,50px); line-height:1.12; margin:48px 0 20px }
+.rules h2 { margin:32px 0 8px; font-size:23px }
+.rules p { color:#d0dfeb; margin:0 0 18px }
+@media(max-width:700px){
+  .safety-row,.policy-links { flex-direction:column; align-items:flex-start; gap:18px }
+  .safety-row div { border:0; padding:0; flex:auto }
+  .safety-row > svg { width:44px; height:44px }
+}
