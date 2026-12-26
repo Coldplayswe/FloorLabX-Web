@@ -269,6 +269,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="safety" aria-labelledby="safety-title">
+        <div className="container safety-row">
+          <ShieldCheck size={62} aria-hidden="true" />
+          <div>
+            <h2 id="safety-title">Trygg spillerutvikling</h2>
+            <p>Alle trenere må godta retningslinjene før de får tilgang.<br />
+              Vurderinger skal være saklige og handle om det sportslige.</p>
+          </div>
+          <a className="button" href="/retningslinjer">Les retningslinjene <ArrowRight size={18} aria-hidden="true" /></a>
+        </div>
+      </section>
+
       <section id="om" className="content-section about-section">
         <div className="container section-heading">
           <p className="eyebrow">FOR TRENERE</p>
@@ -301,6 +313,11 @@ export default function HomePage() {
           <a href="mailto:support@floorlabx.com">support@floorlabx.com</a>
           <a href={APP_URL}>Logg inn</a>
         </div>
+        <nav className="container policy-links" aria-label="Vilkår og retningslinjer">
+          <a href="mailto:info@floorlabx.com?subject=Personvernerkl%C3%A6ring">Be om personvernerklæring på e-post</a>
+          <a href="mailto:info@floorlabx.com?subject=Brukervilk%C3%A5r">Be om brukervilkår på e-post</a>
+          <a href="/retningslinjer">Retningslinjer for trenere</a>
+        </nav>
       </footer>
     </main>
   );
