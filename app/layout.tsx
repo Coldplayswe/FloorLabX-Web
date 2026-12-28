@@ -1,3 +1,4 @@
+import {Language} from "./Language";
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -28,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="nb">
-      <body>{children}</body>
+      <body><Language>{children}</Language></body>
     </html>
   );
 }

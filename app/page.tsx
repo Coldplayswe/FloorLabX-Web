@@ -1,3 +1,5 @@
+"use client";
+import {Languages,useLanguage} from "./Language";
 import SectionNav from "./SectionNav";
 import Film from "./Film";
 
@@ -42,12 +44,13 @@ const features = [
 ];
 
 export default function HomePage() {
+  const {tr}=useLanguage();
   return (
     <main>
       <script dangerouslySetInnerHTML={{__html:`(function(){var f=new URLSearchParams(location.hash.slice(1));if(f.has("club-invitation")||f.has("access_token")||f.has("error_code")||new URLSearchParams(location.search).has("code"))location.replace("/login"+location.search+location.hash)})();`}} />
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#hjem" aria-label="FloorLabX forside">
+          <a className="brand" href="#hjem" aria-label={tr("FloorLabX forside")}>
             <img
               src={LOGO_URL}
               alt="FloorLabX"
@@ -64,12 +67,12 @@ export default function HomePage() {
 
           <SectionNav />
 
-          <div className="header-actions">
+          <div className="header-actions"><Languages/>
             <a className="button button-outline login-button" href={APP_URL}>
-              Logg inn
+              {tr("Logg inn")}
             </a>
             <a className="button button-primary" href={interest}>
-              Meld interesse
+              {tr("Meld interesse")}
             </a>
           </div>
         </div>
@@ -79,25 +82,24 @@ export default function HomePage() {
         <div className="container">
           <div className="intro">
             <div>
-              <p className="eyebrow">FOR INNEBANDYTRENERE</p>
+              <p className="eyebrow">{tr("FOR INNEBANDYTRENERE")}</p>
               <h1>
-                Mer tid til laget.
+                {tr("Mer tid til laget.")}
                 <br />
                 <span>
-                  Mindre tid på
+                  {tr("Mindre tid på")}
                   <br />
-                  planlegging.
+                  {tr("planlegging.")}
                 </span>
               </h1>
               <p className="pitch">
-                Finn øvelser, planlegg treninger og sett opp rekker. Samle hele
-                trenerteamet i FloorLabX.
+                {tr("Finn øvelser, planlegg treninger og sett opp rekker. Samle hele trenerteamet i FloorLabX.")}
               </p>
               <div className="acts">
                 <a className="button button-primary" href={interest}>
-                  Meld interesse　→
+                  {tr("Meld interesse")}　→
                 </a>
-                <a href="#funksjoner">Utforsk funksjonene ↓</a>
+                <a href="#funksjoner">{tr("Utforsk funksjonene ↓")}</a>
               </div>
             </div>
             <Film />
@@ -115,8 +117,8 @@ export default function HomePage() {
                   <Icon className="feature-icon" size={52} strokeWidth={1.6} />
 
                   <div>
-                    <h2>{feature.title}</h2>
-                    <p>{feature.description}</p>
+                    <h2>{tr(feature.title)}</h2>
+                    <p>{tr(feature.description)}</p>
                   </div>
                 </article>
               );
@@ -128,16 +130,16 @@ export default function HomePage() {
       <section className="benefit-strip">
         <div className="container benefit-inner">
           <div>
-            <CalendarDays /> Planlegg og strukturer
+            <CalendarDays /> {tr("Planlegg og strukturer")}
           </div>
           <div>
-            <Target /> Utvikle spillere og lag
+            <Target /> {tr("Utvikle spillere og lag")}
           </div>
           <div>
-            <Users /> Del kunnskap i klubben
+            <Users /> {tr("Del kunnskap i klubben")}
           </div>
           <div>
-            <Zap /> Bygget for innebandy
+            <Zap /> {tr("Bygget for innebandy")}
           </div>
         </div>
       </section>
@@ -145,33 +147,32 @@ export default function HomePage() {
       <section id="trenere" className="content-section section-dark">
         <div className="container two-column">
           <div>
-            <p className="eyebrow">FOR TRENERE</p>
-            <h2>Mer tid til det som betyr noe.</h2>
+            <p className="eyebrow">{tr("FOR TRENERE")}</p>
+            <h2>{tr("Mer tid til det som betyr noe.")}</h2>
 
             <p className="section-lead">
-              FloorLabX skal gjøre det enklere å planlegge gode treninger,
-              forberede kamper og utvikle laget gjennom hele sesongen.
+              {tr("FloorLabX skal gjøre det enklere å planlegge gode treninger, forberede kamper og utvikle laget gjennom hele sesongen.")}
             </p>
 
             <ul className="check-list">
               <li>
-                <CheckCircle2 /> Finn og organiser øvelser
+                <CheckCircle2 /> {tr("Finn og organiser øvelser")}
               </li>
               <li>
-                <CheckCircle2 /> Bygg treningsøkter
+                <CheckCircle2 /> {tr("Bygg treningsøkter")}
               </li>
               <li>
-                <CheckCircle2 /> Forbered lagoppstillinger og rekker
+                <CheckCircle2 /> {tr("Forbered lagoppstillinger og rekker")}
               </li>
               <li>
-                <CheckCircle2 /> Visualiser taktiske ideer
+                <CheckCircle2 /> {tr("Visualiser taktiske ideer")}
               </li>
             </ul>
           </div>
 
           <div className="screen">
             <img
-              alt="Halvbane fra kortside til midtlinje. Spiller 1 passer til spiller 2 som løper inn og avslutter."
+              alt={tr("Halvbane fra kortside til midtlinje. Spiller 1 passer til spiller 2 som løper inn og avslutter.")}
               src="/halvbane.svg"
             />
           </div>
@@ -186,35 +187,33 @@ export default function HomePage() {
             </div>
 
             <div className="club-tags">
-              <span>Senior</span>
-              <span>Ungdom</span>
-              <span>Bredde</span>
-              <span>Utvikling</span>
+              <span>{tr("Senior")}</span>
+              <span>{tr("Ungdom")}</span>
+              <span>{tr("Bredde")}</span>
+              <span>{tr("Utvikling")}</span>
             </div>
           </div>
 
           <div>
-            <p className="eyebrow">FOR KLUBBER</p>
-            <h2>Én klubb. Felles struktur.</h2>
+            <p className="eyebrow">{tr("FOR KLUBBER")}</p>
+            <h2>{tr("Én klubb. Felles struktur.")}</h2>
 
             <p className="section-lead">
-              Samle trenere, lag og ressurser på ett sted. Bygg en felles
-              treningskultur og gjør kunnskap tilgjengelig på tvers av klubbens
-              lag.
+              {tr("Samle trenere, lag og ressurser på ett sted. Bygg en felles treningskultur og gjør kunnskap tilgjengelig på tvers av klubbens lag.")}
             </p>
 
             <ul className="check-list">
               <li>
-                <CheckCircle2 /> Struktur for flere lag
+                <CheckCircle2 /> {tr("Struktur for flere lag")}
               </li>
               <li>
-                <CheckCircle2 /> Del øvelser og treningsressurser
+                <CheckCircle2 /> {tr("Del øvelser og treningsressurser")}
               </li>
               <li>
-                <CheckCircle2 /> Roller og tilgangsstyring
+                <CheckCircle2 /> {tr("Roller og tilgangsstyring")}
               </li>
               <li>
-                <CheckCircle2 /> Mindre dobbeltarbeid
+                <CheckCircle2 /> {tr("Mindre dobbeltarbeid")}
               </li>
             </ul>
           </div>
@@ -224,46 +223,46 @@ export default function HomePage() {
       <section id="verktoy" className="content-section section-dark">
         <div className="container">
           <div className="section-heading">
-            <p className="eyebrow">PLATTFORMEN</p>
-            <h2>Bygget rundt trenerens hverdag</h2>
-            <p>Én sammenhengende løsning – fra treningsfeltet til kampdagen.</p>
+            <p className="eyebrow">{tr("PLATTFORMEN")}</p>
+            <h2>{tr("Bygget rundt trenerens hverdag")}</h2>
+            <p>{tr("Én sammenhengende løsning – fra treningsfeltet til kampdagen.")}</p>
           </div>
 
           <div className="capability-grid">
             <div>
               <BookOpen />
-              <h3>Øvelsesbank</h3>
-              <p>Samle, søk og organiser øvelser.</p>
+              <h3>{tr("Øvelsesbank")}</h3>
+              <p>{tr("Samle, søk og organiser øvelser.")}</p>
             </div>
 
             <div>
               <CalendarDays />
-              <h3>Treningsplanlegging</h3>
-              <p>Bygg opp økter og sesongplaner.</p>
+              <h3>{tr("Treningsplanlegging")}</h3>
+              <p>{tr("Bygg opp økter og sesongplaner.")}</p>
             </div>
 
             <div>
               <Swords />
-              <h3>Kampadministrasjon</h3>
-              <p>Rekker, spillere og kampforberedelser.</p>
+              <h3>{tr("Kampadministrasjon")}</h3>
+              <p>{tr("Rekker, spillere og kampforberedelser.")}</p>
             </div>
 
             <div>
               <Target />
-              <h3>Taktikktavle</h3>
-              <p>Vis ideer og bevegelsesmønstre.</p>
+              <h3>{tr("Taktikktavle")}</h3>
+              <p>{tr("Vis ideer og bevegelsesmønstre.")}</p>
             </div>
 
             <div>
               <ShieldCheck />
-              <h3>Klubbtilgang</h3>
-              <p>Riktige roller og tilganger.</p>
+              <h3>{tr("Klubbtilgang")}</h3>
+              <p>{tr("Riktige roller og tilganger.")}</p>
             </div>
 
             <div>
               <Zap />
-              <h3>Videreutvikling</h3>
-              <p>Flere funksjoner er under utvikling.</p>
+              <h3>{tr("Videreutvikling")}</h3>
+              <p>{tr("Flere funksjoner er under utvikling.")}</p>
             </div>
           </div>
         </div>
@@ -273,26 +272,23 @@ export default function HomePage() {
         <div className="container safety-row">
           <ShieldCheck size={62} aria-hidden="true" />
           <div>
-            <h2 id="safety-title">Trygg spillerutvikling</h2>
-            <p>Alle trenere må godta retningslinjene før de får tilgang.<br />
-              Vurderinger skal være saklige og handle om det sportslige.</p>
+            <h2 id="safety-title">{tr("Trygg spillerutvikling")}</h2>
+            <p>{tr("Alle trenere må godta retningslinjene før de får tilgang.")}<br />
+              {tr("Vurderinger skal være saklige og handle om det sportslige.")}</p>
           </div>
-          <a className="button" href="/retningslinjer">Les retningslinjene <ArrowRight size={18} aria-hidden="true" /></a>
+          <a className="button" href="/retningslinjer">{tr("Les retningslinjene")} <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
 
       <section id="om" className="content-section about-section">
         <div className="container section-heading">
-          <p className="eyebrow">FOR TRENERE</p>
-          <h2>Vil du prøve FloorLabX med laget ditt?</h2>
+          <p className="eyebrow">{tr("FOR TRENERE")}</p>
+          <h2>{tr("Vil du prøve FloorLabX med laget ditt?")}</h2>
           <p>
-            Vi inviterer noen få trenere om gangen. I seks måneder bruker du
-            FloorLabX med laget ditt, melder fra om feil og svarer på korte
-            evalueringer. Vi justerer funksjonene underveis ut fra det dere
-            forteller oss.
+            {tr("Vi inviterer noen få trenere om gangen. I seks måneder bruker du FloorLabX med laget ditt, melder fra om feil og svarer på korte evalueringer. Vi justerer funksjonene underveis ut fra det dere forteller oss.")}
           </p>
           <a className="button button-primary button-large" href={interest}>
-            Meld interesse{" "}
+            {tr("Meld interesse")}{" "}
             <ArrowRight size={18} />
           </a>
         </div>
@@ -307,16 +303,16 @@ export default function HomePage() {
             style={{ maxWidth: "100%", height: "auto", mixBlendMode: "screen" }}
           />
 
-          <p>Utviklet for innebandy · © {new Date().getFullYear()} FloorLabX</p>
+          <p>{tr("Utviklet for innebandy · ©")} {new Date().getFullYear()} FloorLabX</p>
 
           <a href="mailto:info@floorlabx.com">info@floorlabx.com</a>
           <a href="mailto:support@floorlabx.com">support@floorlabx.com</a>
-          <a href={APP_URL}>Logg inn</a>
+          <a href={APP_URL}>{tr("Logg inn")}</a>
         </div>
-        <nav className="container policy-links" aria-label="Vilkår og retningslinjer">
-          <a href="mailto:info@floorlabx.com?subject=Personvernerkl%C3%A6ring">Be om personvernerklæring på e-post</a>
-          <a href="mailto:info@floorlabx.com?subject=Brukervilk%C3%A5r">Be om brukervilkår på e-post</a>
-          <a href="/retningslinjer">Retningslinjer for trenere</a>
+        <nav className="container policy-links" aria-label={tr("Vilkår og retningslinjer")}>
+          <a href="mailto:info@floorlabx.com?subject=Personvernerkl%C3%A6ring">{tr("Be om personvernerklæring på e-post")}</a>
+          <a href="mailto:info@floorlabx.com?subject=Brukervilk%C3%A5r">{tr("Be om brukervilkår på e-post")}</a>
+          <a href="/retningslinjer">{tr("Retningslinjer for trenere")}</a>
         </nav>
       </footer>
     </main>
