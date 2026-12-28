@@ -845,3 +845,6 @@ html { scroll-padding-top: 88px; }
   .safety-row div { border:0; padding:0; flex:auto }
   .safety-row > svg { width:44px; height:44px }
 }
+
+@media(max-width:1150px){.site-header .header-actions .button-primary{display:none}}
+@media(max-width:520px){.header-actions label svg{display:none}.site-header .brand img{max-width:27vw}.header-actions label select{max-width:86px}.site-header .header-actions{gap:2px}}

@@ -1,4 +1,5 @@
 "use client";
+import {useLanguage} from "./Language";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -13,6 +14,7 @@ const sections = [
 ];
 
 export default function SectionNav() {
+  const {tr}=useLanguage();
   const nav = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState("hjem");
 
@@ -47,10 +49,10 @@ export default function SectionNav() {
   }, [current]);
 
   return (
-    <nav className="section-nav" aria-label="Hovedmeny" ref={nav}>
+    <nav className="section-nav" aria-label={tr("Hovedmeny")} ref={nav}>
       {sections.map(([id, title]) => (
         <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined}>
-          {title}
+          {tr(title)}
         </a>
       ))}
     </nav>
